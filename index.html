@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Food Ordering System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+ 
+<div class="container py-5">
+<h2 class="text-center mb-4">🍽 Restaurant Food Ordering System</h2>
+<!-- Menu Selection -->
+<div class="card p-4 shadow">
+<div class="mb-3">
+<label class="form-label">Select Menu Item</label>
+<select class="form-select" id="menuItem">
+<option value="1">1. Pizza - ₹500</option>
+<option value="2">2. Burger - ₹300</option>
+<option value="3">3. Pasta - ₹600</option>
+<option value="4">4. Salad - ₹200</option>
+</select>
+</div>
+ 
+    <div class="mb-3">
+<label class="form-label">Quantity</label>
+<input type="number" class="form-control" id="quantity" value="1" min="1">
+</div>
+ 
+    <div class="mb-3">
+<label class="form-label">Delivery Location</label>
+<select class="form-select" id="deliveryLocation">
+<option value="nearby">Nearby</option>
+<option value="far">Far</option>
+</select>
+</div>
+ 
+    <button class="btn btn-primary w-100" onclick="placeOrder()">Place Order</button>
+</div>
+ 
+  <!-- Output -->
+<div class="card mt-4 p-4 shadow">
+<h5 class="mb-3">📋 Order Summary</h5>
+<div id="result"></div>
+</div>
+</div>
+ 
+<script>
+
+function placeOrder() {
+
+  let openHours = true; // Restaurant open condition
+ 
+  // if – Check if restaurant is open
+
+  if (!openHours) {
+
+    document.getElementById("result").innerHTML = "<span class='text-danger'>❌ Sorry, the restaurant is closed.</span>";
+
+    return;
+
+  }
+ 
+  let menuItem = parseInt(document.getElementById("menuItem").value);
+
+  let quantity = parseInt(document.getElementById("quantity").value);
+
+  let deliveryLocation = document.getElementById("deliveryLocation").value;
+ 
+  let itemName = "";
+
+  let price = 0;
+ 
+  // switch – Select menu item by number
+
+  switch(menuItem) {
+
+    case 1: itemName = "Pizza"; price = 500; break;
+
+    case 2: itemName = "Burger"; price = 300; break;
+
+    case 3: itemName = "Pasta"; price = 600; break;
+
+    case 4: itemName = "Salad"; price = 200; break;
+
+    default: itemName = "Unknown"; price = 0;
+
+  }
+ 
+  let totalOrder = price * quantity;
+ 
+  // if...else – Free or paid delivery
+
+  let deliveryCharge = (totalOrder >= 1000) ? 0 : 50;
+ 
+  // if...else if...else – Food preparation time
+
+  let prepTime;
+
+  if (totalOrder >= 2000) {
+
+    prepTime = "45 mins";
+
+  } else if (totalOrder >= 1000) {
+
+    prepTime = "30 mins";
+
+  } else {
+
+    prepTime = "20 mins";
+
+  }
+ 
+  // ternary – Delivery speed
+
+  let deliverySpeed = (deliveryLocation === "nearby") ? "Fast Delivery 🚴" : "Normal Delivery 🚚";
+ 
+  // logical operators – Italian Combo Offer
+
+  let offer = "";
+
+  if (itemName === "Pizza" || itemName === "Pasta") {
+
+    offer = "<span class='text-success fw-bold'>🎉 Italian Combo Offer Applied!</span>";
+
+  }
+ 
+  // Final Summary
+
+  document.getElementById("result").innerHTML = `
+<p><b>Item:</b> ${itemName}</p>
+<p><b>Quantity:</b> ${quantity}</p>
+<p><b>Total Order:</b> ₹${totalOrder}</p>
+<p><b>Delivery Charge:</b> ₹${deliveryCharge}</p>
+<p><b>Preparation Time:</b> ${prepTime}</p>
+<p><b>Delivery Type:</b> ${deliverySpeed}</p>
+
+    ${offer}
+<hr>
+<h5>Total Payable: ₹${totalOrder + deliveryCharge}</h5>
+
+  `;
+
+}
+</script>
+ 
+</body>
+</html>
